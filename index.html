@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silvia Narzary | Design & Research</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #FAF9F3;
+  background-image: radial-gradient(#D9D9CE 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #252525;
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 8%;
+  background: #FAF9F3;
+  border-bottom: 1px solid #D6D6CA;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: bold;
+  color: #505B40;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+a {
+  text-decoration: none;
+  color: #252525;
+}
+
+a:hover {
+  color: #A34824;
+}
+
+button {
+  background: transparent;
+  border: 1.5px solid #505B40;
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #505B40;
+}
+
+button:hover {
+  background: #505B40;
+  color: white;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 8%;
+}
+
+section {
+  padding: 80px 0;
+  border-bottom: 1px solid #C8C9BC;
+  scroll-margin-top: 90px;
+}
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(50px, 7vw, 88px);
+  font-weight: normal;
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin: 24px 0;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 44px;
+  font-weight: normal;
+  color: #505B40;
+}
+
+h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #494B43;
+  max-width: 650px;
+}
+
+.accent {
+  color: #505B40;
+  font-style: italic;
+}
+
+.label {
+  color: #A34824;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.cat-area {
+  width: 230px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.cat {
+  border: none;
+  padding: 0;
+  width: 170px;
+}
+
+.cat:hover {
+  background: transparent;
+}
+
+.cat svg {
+  width: 100%;
+  overflow: visible;
+}
+
+#tail {
+  transform-origin: 116px 142px;
+  animation: wag 3s ease-in-out infinite;
+}
+
+@keyframes wag {
+  0%,100% { transform: rotate(0deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+#eyes {
+  transform-origin: 80px 65px;
+  animation: blink 5s infinite;
+}
+
+@keyframes blink {
+  0%,94%,100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.05); }
+}
+
+.bubble {
+  background: #FFFDF7;
+  border: 1px solid #505B40;
+  border-radius: 18px;
+  padding: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+#sleepEyes {
+  display: none;
+}
+
+.sleeping #eyes {
+  display: none;
+}
+
+.sleeping #sleepEyes {
+  display: block;
+}
+
+.sleeping #tail {
+  animation: none;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.tags span {
+  background: #E8EBDF;
+  color: #435034;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+
+.project {
+  padding: 25px 0;
+  border-bottom: 1px solid #D6D6CA;
+}
+
+footer {
+  padding: 50px 0;
+  font-size: 14px;
+  color: #505B40;
+}
+
+@media(max-width: 750px) {
+  nav {
+    flex-wrap: wrap;
+    padding: 16px 5%;
+  }
+
+  .links {
+    gap: 14px;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cat-area {
+    align-self: center;
+  }
+
+  section {
+    padding: 55px 0;
+    scroll-margin-top: 140px;
+  }
+
+  h2 {
+    font-size: 35px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#home">SN.</a>
+
+  <div class="links">
+    <a href="#home">Home</a>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <button id="sleepButton" onclick="toggleSleep()">
+      ☾ Sleep
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+
+  <div>
+    <div class="label">Researcher • Designer • Educator</div>
+
+    <h1>
+      Hello, I'm<br>
+      <span class="accent">Silvia Narzary.</span>
+    </h1>
+
+    <p>
+      I am a PhD scholar at the School of Design,
+      IIT Jodhpur, exploring how people communicate,
+      collaborate and interact through technology.
+    </p>
+
+    <div class="tags">
+      <span>HCI</span>
+      <span>Collaborative XR</span>
+      <span>Inclusive Design</span>
+      <span>Accessibility</span>
+    </div>
+  </div>
+
+  <div class="cat-area">
+
+    <div class="bubble" id="message" aria-live="polite">
+      Hello! Have you met my human?
+    </div>
+
+    <button class="cat" id="cat"
+      onclick="catTalk()" aria-label="Talk to the cat">
+
+      <svg viewBox="0 0 200 190">
+
+        <ellipse cx="95" cy="165" rx="72" ry="9"
+          fill="#DADCCF"/>
+
+        <path id="tail"
+          d="M115 145 Q185 170 168 105 Q160 83 178 78"
+          stroke="#252525" stroke-width="15"
+          fill="none" stroke-linecap="round"/>
+
+        <ellipse cx="85" cy="118" rx="43" ry="48"
+          fill="#252525"/>
+
+        <path d="M34 52 L30 12 L62 32
+          Q83 24 104 32 L135 12 L130 55
+          Q148 101 83 103 Q18 101 34 52"
+          fill="#252525"/>
+
+        <path d="M39 27 L42 46 L54 35Z"
+          fill="#C4653B"/>
+
+        <path d="M126 27 L122 46 L110 35Z"
+          fill="#C4653B"/>
+
+        <g id="eyes">
+          <ellipse cx="62" cy="64" rx="10" ry="12"
+            fill="#EAF0C9"/>
+          <ellipse cx="104" cy="64" rx="10" ry="12"
+            fill="#EAF0C9"/>
+
+          <circle class="pupil" cx="62" cy="64" r="5"
+            fill="#252525"/>
+          <circle class="pupil" cx="104" cy="64" r="5"
+            fill="#252525"/>
+        </g>
+
+        <g id="sleepEyes" stroke="white"
+          stroke-width="2" fill="none">
+          <path d="M53 65 Q62 74 71 65"/>
+          <path d="M95 65 Q104 74 113 65"/>
+        </g>
+
+        <path d="M78 76 L88 76 L83 81Z"
+          fill="#E4A18B"/>
+
+        <g stroke="#252525" stroke-width="2">
+          <path d="M42 75 L11 69 M42 81 L9 85"/>
+          <path d="M125 75 L156 69 M125 81 L158 85"/>
+        </g>
+
+        <path d="M54 100 Q85 112 116 100"
+          fill="none" stroke="#C4653B" stroke-width="6"/>
+
+        <circle cx="85" cy="108" r="6"
+          fill="#E7B854"/>
+
+        <ellipse cx="63" cy="158" rx="18" ry="8"
+          fill="#252525"/>
+
+        <ellipse cx="105" cy="158" rx="18" ry="8"
+          fill="#252525"/>
+
+      </svg>
+    </button>
+
+  </div>
+
+</section>
+
+<section id="research">
+  <div class="label">01 / Academic interests</div>
+
+  <h2>Research</h2>
+
+  <p>
+    My doctoral research investigates inclusive
+    interactions in collaborative Extended Reality
+    environments for Deaf and Hard of Hearing individuals.
+  </p>
+
+  <p>
+    I am interested in understanding shared visual
+    attention, communication, accessibility and
+    collaborative learning across different
+    interaction platforms.
+  </p>
+</section>
+
+<section id="projects">
+  <div class="label">02 / Selected work</div>
+
+  <h2>Projects</h2>
+
+  <div class="project">
+    <h3>Inclusive Collaborative XR</h3>
+    <p>
+      Exploring cross-platform AR and VR experiences
+      for accessible collaborative learning.
+    </p>
+    <div class="label">Ongoing doctoral research</div>
+  </div>
+
+  <div class="project">
+    <h3>Research Workspace</h3>
+    <p>
+      Rethinking PDF annotation and literature
+      organisation for research scholars.
+    </p>
+    <div class="label">UX design concept</div>
+  </div>
+
+  <div class="project">
+    <h3>Inclusive Companion Robot</h3>
+    <p>
+      Exploring portable companion devices for
+      inclusive everyday care and assistance.
+    </p>
+    <div class="label">Design exploration</div>
+  </div>
+
+</section>
+
+<section id="about">
+  <div class="label">03 / My journey</div>
+
+  <h2>About me</h2>
+
+  <p>
+    With a background in multimedia communication
+    and design, I bring together research,
+    interaction design and creative exploration.
+  </p>
+
+  <p>
+    Before pursuing my PhD, I worked as an
+    Assistant Professor in User Experience and
+    Interaction Design.
+  </p>
+
+  <h2>Education</h2>
+
+  <h3>PhD in Design</h3>
+  <p>School of Design, IIT Jodhpur · In progress</p>
+
+  <h3>Master of Design</h3>
+
+  <h3>Bachelor of Design</h3>
+
+</section>
+
+<footer>
+  © Silvia Narzary · Made with curiosity and a little cat.
+</footer>
+
+</main>
+
+<script>
+let sleeping = false;
+let messageIndex = 0;
+
+const messages = [
+  "She's probably reading another paper.",
+  "One more citation, please.",
+  "Currently pursuing a PhD in napping.",
+  "Accessibility matters, human.",
+  "Another research rabbit hole?",
+  "Have you explored her projects yet?",
+  "I supervise the researcher."
+];
+
+function catTalk() {
+  if (sleeping) return;
+
+  document.getElementById("message").textContent =
+    messages[messageIndex];
+
+  messageIndex = (messageIndex + 1) % messages.length;
+}
+
+function toggleSleep() {
+  sleeping = !sleeping;
+
+  document.getElementById("cat")
+    .classList.toggle("sleeping", sleeping);
+
+  document.getElementById("sleepButton").textContent =
+    sleeping ? "☀ Wake" : "☾ Sleep";
+
+  document.getElementById("message").textContent =
+    sleeping ? "Zzz... literature review tomorrow."
+             : "I'm awake! What did I miss?";
+}
+
+document.addEventListener("mousemove", function(event) {
+  if (sleeping ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return;
+
+  const cat = document.getElementById("cat");
+  const rect = cat.getBoundingClientRect();
+
+  const x = Math.max(-4, Math.min(4,
+    (event.clientX - rect.left - rect.width / 2) / 60));
+
+  const y = Math.max(-4, Math.min(4,
+    (event.clientY - rect.top - rect.height / 3) / 60));
+
+  document.querySelectorAll(".pupil").forEach(pupil => {
+    pupil.setAttribute("transform", `translate(${x} ${y})`);
+  });
+});
+</script>
+
+</body>
+</html>
